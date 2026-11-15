@@ -1,6 +1,7 @@
 {
   "name": "patentreply",
-  "version": "0.4.0",
+  "displayName": "PatentReply",
+  "version": "0.4.1",
   "description": "Respond to USPTO office actions from the file wrapper: compile the record, review each rejection against the cited evidence and the MPEP, plan and draft the response with attorney approval at every gate.",
   "author": {
     "name": "Patent Agentic LLC",
