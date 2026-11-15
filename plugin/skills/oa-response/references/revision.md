@@ -11,9 +11,9 @@ set_entry / update_plan / withdraw_proposal
         ↓  server forks a child DRAFT (created_child=true)
 revise dispositions / amendment text
         ↓  retire stale proposals with server primitives
-confirm the NEW revision (action=confirm)
+freeze the NEW revision (action=freeze)
         ↓
-new attorney approval (oa_response_plan_confirm → approval page)
+new attorney approval (oa_response_plan_submit → approval page)
         ↓
 draft from the newly approved revision
 ```
@@ -44,13 +44,13 @@ If the server refuses, stop and follow the error. Do not edit markup by
 hand, do not pretend the old proposal is gone, and do not draft from a
 `superseded` or `withdrawn` proposal.
 
-`oa_response_plan_get` `list_revisions` / `get_revision` are history. They never change live
+`oa_response_plan_get` `scope=revisions` / `scope=revision` are history. They never change live
 position.
 
 ## Re-approval
 
-The new draft must be confirmed (`action=confirm`) and then submitted
-(`oa_response_plan_confirm`). Chat "looks good" on the new theory is
+The new draft must be frozen (`action=freeze`) and then submitted
+(`oa_response_plan_submit`). Chat "looks good" on the new theory is
 still not attorney approval. Drafting tools stay gated until
 `oa_response_status` shows a valid approval for **this** revision.
 

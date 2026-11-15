@@ -3,7 +3,11 @@
 The model proposes substantive full claim text. The server deterministically
 generates and validates the 37 CFR 1.121 listing and markup.
 
-- Use `oa_amendment_listing` from the **approved** plan's proposals.
+- `oa_amendment_listing` previews the listing from the frozen plan's
+  proposals (or direct text); it persists nothing. The filing listing is
+  generated and persisted by `oa_response_document` from the **approved**
+  plan's proposals. A plan with no amendment proposal has nothing to list:
+  the reply is Remarks only (see [assembly.md](assembly.md)).
 - Never hand-format status identifiers, underlining, or strikethrough.
 - Base text must be the operative claim version. Disputed or OCR-suspect text
   no longer blocks the listing: the claim is drafted as the stored text reads

@@ -1,14 +1,15 @@
 {
   "name": "patentreply",
-  "description": "Patent prosecution workflows and a hosted USPTO file-wrapper connection for Claude Code.",
   "owner": {
-    "name": "Patent Agentic LLC"
+    "name": "Patent Agentic LLC",
+    "url": "https://www.patentreply.ai"
   },
+  "description": "PatentReply: respond to USPTO office actions from the file wrapper with attorney approval at every gate.",
   "plugins": [
     {
       "name": "patentreply",
       "source": "./plugin",
-      "description": "USPTO patent prosecution in Claude: organized file wrappers, Office Action review, examiner interview preparation, and attorney-approved response drafting."
+      "description": "Respond to USPTO office actions from the file wrapper: compile the record, review each rejection against the cited evidence and the MPEP, plan and draft the response with attorney approval at every gate."
     }
   ]
 }

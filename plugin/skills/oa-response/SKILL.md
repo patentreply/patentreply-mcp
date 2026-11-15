@@ -11,7 +11,7 @@ license: Proprietary - PatentReply
 compatibility: Requires access to a PatentReply MCP server.
 metadata:
   author: PatentReply
-  version: "1.1.15"
+  version: "1.1.33"
   workflow-contract: "oa-response/1"
 ---
 
@@ -31,12 +31,22 @@ The server enforces state, approval, provenance, and filing artifacts.
 - "Where are we in the OA response?" → `oa_response_status`
 - Docket orientation without a response task → `matter_open` (triage)
 - "What was allowed / what did we give up / start a continuation" →
-  `matter_open(view="continuation")` — the continuation evidence pack
+  `matter_open(scope="continuation")` — the continuation evidence pack
   (allowed claims, reasons for allowance, narrowing history, candidate
   spec support, continuity, coverage gaps); evidence, not a judgment
 
 ## How to use this skill
 
+- Answer the attorney's immediate ask with the fewest tools. The six-phase
+  workflow is for a complete response and durable work product; a focused
+  claim lookup, a source verification, a prosecution-history question or an
+  exploratory strategy discussion never requires it. "Does Smith ¶42 disclose
+  X?" → `evidence_read` of that passage; "what did we argue last time?" →
+  `matter_documents` then `matter_read` of the prior response; "analyze the
+  §103 motivation to combine" → `oa_review(scope="issue")` plus `evidence_read`
+  of the cited passages — no plan write. When a focused discussion yields
+  strategy worth keeping, OFFER to record it in the response plan; never
+  persist analysis the attorney did not direct.
 - Need to know where we are? → `oa_response_status`
 - Need to compile or open a matter that may not be in the KB? → first-open
   preamble (orient), then `matter_compile` / `matter_open`. No confirmation.
@@ -51,7 +61,7 @@ The server enforces state, approval, provenance, and filing artifacts.
   reference file, or `prosecution_playbook` with `phase` omitted
   (Mode B fallback)
 - Need actual record facts? → retrieve them with the read tools (`claims_get`,
-  `oa_review`, `evidence_read` / `evidence_resolve` / `evidence_search`,
+  `oa_review`, `evidence_read` / `evidence_search`,
   `matter_read`, `authority_read`). Never retrieve with a `*_show` tool: it
   renders a viewer on every call. Do not surface a viewer merely to prove
   that the source was checked.
@@ -143,18 +153,25 @@ appeal: an after-final reply alone, entered or not, leaves the task open
 (`prosecution.pending_reply` names it). A reply the Office refuses reopens
 the task. An action the Office withdrew has no response task either:
 `prosecution.withdrawn_by` names the letter ("the action of <date> was
-withdrawn by the Office on <date>").
+withdrawn by the Office on <date>"). In every no-task case
+`oa_response_status` answers `current_phase: none` with a one-line
+`summary`; `graph_phase` keeps the workflow position for reading the record
+as history. Plan, approve and draft nothing. A `none` from a record the
+status reports unchecked for more than a day (its "Record checked against
+USPTO" line, `data.record.stale`) is provisional: run `matter_compile` (on a
+compiled matter it re-checks USPTO), then read the status again — a newer
+action would not show until then.
 
 Four distinct plan states — do not conflate them:
 
 | State | How it happens |
 |---|---|
 | editable | `oa_response_plan` `action=open` (scaffold / reconcile), then `set_entry` (draft revision); `oa_response_plan_get` reads it back without writing |
-| confirmed | `oa_response_plan` `action=confirm` (immutable revision) |
-| submitted | `oa_response_plan_confirm` (pending approval request + URL) |
+| confirmed | `oa_response_plan` `action=freeze` (immutable revision) |
+| submitted | `oa_response_plan_submit` (pending approval request + URL) |
 | approved | attorney signs the PatentReply approval page (approval node) |
 
-`oa_response_plan_confirm` never approves.
+`oa_response_plan_submit` never approves.
 
 The workflow is **not a one-way conveyor**. After confirm or approval, an
 attorney revisit forks a new draft — [references/revision.md](references/revision.md).
@@ -170,6 +187,9 @@ Load the matching reference; do not dump every file.
 - `approve` → [references/approval.md](references/approval.md)
 - `draft` → [references/amendments.md](references/amendments.md) + [references/remarks.md](references/remarks.md)
 - `assemble` → [references/assembly.md](references/assembly.md)
+- the outstanding action is a restriction / election requirement (the reply
+  is an election) → [references/election.md](references/election.md), on
+  every phase
 - attorney revisits a confirmed/approved plan → [references/revision.md](references/revision.md)
 - attorney has a response draft to check before filing (any source) → [references/qc.md](references/qc.md)
 - attorney asks for an examiner, red-team or stress-test review of a QC'd draft
@@ -184,8 +204,10 @@ Shared rules are bundled at build time from `skills-src/shared/`.
 On `PRECONDITION_FAILED` or `STALE_WORKFLOW_STATE`, run the returned
 `recovery.sequence` verbatim. Do not invent a re-audit march.
 
-Drafting tools (`oa_amendment_listing`, `oa_traversal_set`, `oa_response_document`)
-require a valid approval node when gates are on. The server will refuse without it.
+Drafting tools (`oa_traversal_set`, `oa_response_document`) require a valid
+approval node when gates are on. The server will refuse without it.
+`oa_amendment_listing` is a read-only preview of the 1.121 listing; the filing
+listing is generated and persisted by `oa_response_document`.
 
 ## Filing documents
 

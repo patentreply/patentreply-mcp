@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "patent-kb": {
+    "patentreply": {
       "type": "http",
       "url": "https://mcp.patentreply.ai/mcp/v2"
     }

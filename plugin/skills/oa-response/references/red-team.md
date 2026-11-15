@@ -38,7 +38,7 @@ From the QC report (`response_mode=structured`):
 
 Fetch the rest with the read tools as needed. `oa_review scope=issue` gives
 the examiner's reasoning and mapping. `claims_get` gives the claim version
-at the action's date. `matter_read what=paper mode=full` reads the action,
+at the action's date. `matter_read scope=paper part=1` reads the action,
 `evidence_read` reads every passage you will cite, and `authority_read`
 reads any authority a counter relies on. Never retrieve with a `*_show`
 tool. Prosecution history is this application's only.
@@ -53,6 +53,17 @@ tool. Prosecution history is this application's only.
 
 Never widen or narrow these. A QC critical with `red_team_effect: none`
 skips nothing.
+
+## Prioritize, never sweep
+
+Lead each live issue with the strongest sustainable examiner counter — one
+material finding per issue, the rest marked minor. A material finding names
+the vulnerable applicant position, its record citation, the examiner's
+strongest reasonable response, a stable `rt-<n>` id, a vulnerability on the
+QC scale (high ≙ critical, medium ≙ substantive, low ≙ editorial) and a
+specific hardening recommendation. No quota-filling, no rewriting. The
+question lists below are the method for finding that counter, not a
+checklist to be exhausted in the report.
 
 ## Method: a fixed question list per live issue
 
@@ -145,7 +156,7 @@ prediction of allowance." Silence is never "the examiner has no answer".
 
 ## Before rendering: staleness re-check
 
-Call `oa_response_qc action=get` on the report you started from. If it
+Call `oa_response_qc_get` on the report you started from. If it
 carries `staleness`, withhold the red team: say the matter moved during
 review and offer to re-run QC, then the red team. A rendered report
 reflects one matter state, the one in its `basis`.

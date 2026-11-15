@@ -16,8 +16,9 @@ When `matter_compile` returns `in_progress`:
 - Do **not** describe the server as unavailable or non-responsive.
 - Explain the current **named phase** (not “step 5 of 7” — those counts
   are not a contractual progress bar).
-- After at most **one** follow-up check this turn, **return control**.
-  Do not auto-poll in a loop.
+- Follow it with **one** `system_job(job_id)` call (the `job_id` rides the
+  result; the call waits for the next phase), then **return control**.
+  Never re-call `matter_compile` to poll.
 
 Say something like:
 
@@ -36,18 +37,18 @@ when the worker has recorded `failed`.
 
 ## Wrapper changed
 
-`matter_refresh` → `oa_response_status` → regenerate only
+`matter_compile` (re-check) → `oa_response_status` → regenerate only
 invalidated descendants.
 
 ## Claim basis changed
 
 `claims_get` → update affected strategy → reconfirm (`oa_response_plan
-action=confirm`) → resubmit approval.
+action=freeze`) → resubmit approval.
 
 ## Disputed claim text
 
 Not a stop. Drafting proceeds and names the claim under REVIEW BEFORE
-FILING. When the exact words matter: `claims_get(view="adjudication_packet")`
+FILING. When the exact words matter: `claims_get(scope="adjudication_packet")`
 → inspect → `claims_resolve_text` under server rules.
 
 ## Missing NPL

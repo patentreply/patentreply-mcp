@@ -29,7 +29,7 @@ ALWAYS use this structure, in this order:
    ```
 2. **Title line** — e.g., "AMENDMENT AND RESPONSE UNDER 37 C.F.R. § 1.111" (non-final) or "...§ 1.116" (after final). Match the OA posture from `oa_review`.
 3. **Opening paragraph** — responsive-to sentence identifying the OA by mailing date; extension-of-time statement if applicable.
-4. **Amendments to the Claims** — begins on a new page. Use the `oa_amendment_listing` output — generated from the confirmed response plan's proposals so the markup carries provenance — exactly as generated (the server already applies 1.121 element line-breaking; see "Claim formatting"). Include the standard 1.121(c) preamble sentence.
+4. **Amendments to the Claims** — begins on a new page. The 1.121 listing — generated from the frozen response plan's proposals so the markup carries provenance — exactly as generated (the server already applies 1.121 element line-breaking; see "Claim formatting"). Include the standard 1.121(c) preamble sentence.
 5. **Remarks** — status-of-claims paragraph first (claims pending, amended, canceled, new). Then address objections before rejections; rejections in order §112 → §101 → §102 → §103; double patenting last. One heading per ground, identifying the statute, claims, and references.
 6. **Conclusion** — allowance request, interview invitation, fee authorization sentence charging any deficiency to the firm's deposit account (from firm profile).
 7. **Signature block** — /typed signature/ format, attorney name, registration number, firm name/address/phone, date.
@@ -64,16 +64,18 @@ clause. Claim number + status identifier stay flush left with the preamble.
 
 ## Who generates the document
 
-**The server does. Always.** Call `oa_response_document` with the confirmed plan
+**The server does. Always.** Call `oa_response_document` with the approved plan
 revision id, the docket number, and the signature block (attorney name +
 registration number from the firm profile; ask the user once if unknown). It
 renders this skill's entire skeleton server-side — caption, 1.111/1.116 title,
-the verified 1.121 listing with real underline/strike formatting, Remarks
-scaffolded from the approved plan, conclusion, signature — validates its own
-formatting, and returns a download link. It works in every Claude environment
+the verified 1.121 listing with real underline/strike formatting, the Remarks
+from the finalized traversal set (`oa_traversal_set`), conclusion, signature —
+validates its own formatting, and returns a download link. A plan that amends
+nothing yields a Remarks-only response; an election yields the Response to
+Restriction Requirement. It works in every Claude environment
 including claude.ai web, with no local document tooling involved. The server
 refuses and names the missing field if a caption value is absent (it never
-generates blanks), and refuses on a draft (unconfirmed) revision.
+generates blanks), and refuses on a revision that is not approved.
 
 **Never assemble a filing paper yourself** — not with the `docx` skill, not with
 python-docx, not by any other route, and not when the user asks for "the claims
@@ -90,10 +92,10 @@ is not verified.` Say the same thing to the user in your reply.
 ## Formatting rules
 
 - 1.5 or double spacing in Remarks; single spacing within a claim, with element breaks per "Claim formatting"; one blank line between claims.
-- Claim amendment markup is sacrosanct: underline additions, strike-through deletions, correct status identifiers. Never regenerate this by hand — if the base claims change, regenerate through `oa_amendment_listing` (it will refuse on a stale proposal; re-confirm the plan first).
+- Claim amendment markup is sacrosanct: underline additions, strike-through deletions, correct status identifiers. Never regenerate this by hand — `oa_amendment_listing` previews the listing and `oa_response_document` generates the one that is filed; when a warning says the base claim moved, run `matter_compile`, then freeze and submit the plan again.
 - Page numbers bottom center; caption page unnumbered per firm profile preference.
 - Strip all internal pkb:// verification URIs from the client/filing document. Preserve them in a separate attorney-review memo if the user wants one.
-- Remarks arrive as a scaffold of the approved strategies: tell the user to review and expand them in Word — the server never invents argument prose.
+- The Remarks in the document are the ones stored with `oa_traversal_set` over the approved plan — the server never invents argument prose. Report the link, the claims amended and the warnings; never paste the document or the listing into chat.
 
 ## Voice
 

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "patentreply",
+  "version": "1.0.0",
+  "description": "Respond to USPTO office actions from the file wrapper: compile the record, review each rejection against the cited evidence and the MPEP, plan and draft the response with attorney approval at every gate.",
+  "author": {
+    "name": "Patent Agentic LLC",
+    "url": "https://www.patentreply.ai"
+  },
+  "homepage": "https://www.patentreply.ai/documentation/connect",
+  "repository": "https://github.com/patentreply/patentreply-mcp",
+  "license": "Proprietary",
+  "keywords": [
+    "patent",
+    "prosecution",
+    "uspto",
+    "office-action",
+    "mpep",
+    "legal"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PatentReply",
+        "shortDescription": "Office action responses",
+        "longDescription": "PatentReply turns a U.S. patent application's public file wrapper into a working record for responding to office actions. Name an application, patent or publication number and it compiles the wrapper: every claim version on the legal date it took effect, each office action with its rejections and objections, the cited references, and the specification.\n\nAsk it to review the pending action and it sets each rejection against the exact passage the examiner relied on, with a verification address into the stored record for every quote, so nothing is drafted from model memory. Current law is read from the MPEP and case text, never recited.\n\nThe response is built in stages the attorney controls. A per-issue response plan records the theory for every rejection and objection and is frozen as an immutable revision. Drafting stays locked until a registered practitioner approves that revision on the PatentReply approval page; a confirmation inside the chat is never sign-off. After approval, PatentReply generates the 37 CFR 1.121 claim listing and the filing-ready response document (Word) on the server and returns a download link. An independent pre-filing check compares an uploaded draft against the record.\n\nQuick lookups need no workflow: the operative claims, a cited passage, an MPEP section, a patent's estimated expiration, or its recorded assignments.\n\nThe bundled oa-response skill teaches the office-action methodology; the PatentReply server enforces state, approvals and provenance whether or not the skill is loaded.\n\nFor registered patent practitioners and their teams. Requires a PatentReply account. Applications are compiled from public USPTO records, so no upload is needed to start. PatentReply receives only the arguments of the tools the assistant calls. It is software, not a law firm: the practitioner remains responsible for every filing, and dates it shows are for orientation, not docketing.",
+        "developerName": "Patent Agentic LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Compile a USPTO file wrapper",
+          "Review an office action",
+          "Read claims, cited passages and the MPEP",
+          "Plan a response for attorney approval",
+          "Generate the response document",
+          "Estimate patent term and read assignments"
+        ],
+        "websiteURL": "https://www.patentreply.ai",
+        "supportURL": "https://www.patentreply.ai/documentation/help/contact",
+        "privacyPolicyURL": "https://www.patentreply.ai/privacy",
+        "termsOfServiceURL": "https://www.patentreply.ai/terms",
+        "defaultPrompt": [
+          "Compile application 18/123,456 and tell me where we are in the office action response.",
+          "Review the pending office action and summarize every rejection with the cited evidence.",
+          "When does US 9,982,190 expire, and who holds it?"
+        ],
+        "brandColor": "#1636e0",
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "PatentReply sells nothing and takes no payment inside the assistant. Plans are managed on patentreply.ai."
+      },
+      "publication": {
+        "release_notes": "Initial release: the PatentReply server (file wrapper, claims, office actions, cited evidence, MPEP, response plan, approval, response document, patent term and assignments) with the oa-response skill."
+      }
+    }
+  }
+}

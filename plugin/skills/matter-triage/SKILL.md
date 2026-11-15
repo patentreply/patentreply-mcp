@@ -9,19 +9,20 @@ Fast orientation on a matter or docket so the attorney can decide effort level b
 
 Methodology authority: `prosecution_playbook(application_number=..., phase="orient")` — its sequence/rules/known-issues are matter-tailored and server-derived; consult it before improvising. Follow each tool result's `next` block.
 
-Tool availability note: in Claude Code the patent-kb tools may be deferred. Load a tool with ToolSearch using its exact name (`select:` form) or simply attempt the call — NEVER conclude a tool is unavailable from a keyword-search miss. The server tailors the tool list to the account's tier; `matter_compile`, `matter_refresh`, and the oa_* tools are available on every tier (usage quotas, not tool absence, are the plan limits).
+Tool availability note: in Claude Code the PatentReply tools may be deferred. Load a tool with ToolSearch using its exact name (`select:` form) or simply attempt the call — NEVER conclude a tool is unavailable from a keyword-search miss. The server tailors the tool list to the account's tier; `matter_compile` and the workflow tools are available on every tier (usage quotas, not tool absence, are the plan limits). `system_help(topic="host_catalog")` explains a tool list shorter than the server serves.
 
 ## Single matter
 
-1. Before `matter_compile` or a first `matter_open` that may compile: short preamble (check whether PatentReply already has the application; if this is the first compile it may take a few minutes) then call immediately. Do not ask for confirmation. Do not call `matter_list` solely to pick that wording. `first_compile` means this workspace's initial build, including attach. Report completion facts only when present on `complete`; never invent them from `in_progress`. `matter_list` still decides compile vs refresh vs open for triage, but it is not a preamble preflight.
-2. `matter_list` to check state: not listed → `matter_compile` (start-or-status: `in_progress` is success — compilation is continuing; do not ask the user to retry or describe the server as unavailable; later checks attach to the same job); listed with the ⟳ needs-refresh marker → `matter_refresh`; otherwise `matter_open` directly (refresh only if the user expects new papers).
-3. `matter_audit` — report trust issues up front, including any claims flagged as requiring text adjudication (those block drafting later; say so now).
-4. If an unanswered OA exists, `oa_review(scope="overview")` and summarize: grounds, claims affected, art cited, and the response window.
-5. Classify difficulty and recommend a path:
+1. Before `matter_compile` or a first `matter_open` that may compile: short preamble (if this is the first compile it may take a few minutes), then call. Do not call `matter_list` solely to pick that wording. `first_compile` means this workspace's initial build. Report completion facts only when present on `complete`; never invent them from `in_progress`.
+2. `matter_compile` is the one call for a matter that is new, stale or possibly behind USPTO: on a compiled matter it re-checks USPTO and recompiles only when the wrapper moved. `in_progress` is success — compilation is continuing; check `system_job(job_id)` once, then return control. Never re-call the compile to poll, ask the user to retry, or describe the server as unavailable. A matter already compiled and current → `matter_open` directly.
+3. `oa_response_status` — the live position and whether a response task is open at all (an allowed, answered or withdrawn action has none; say so and stop). Read its "Record checked against USPTO" line: a `none` from a stale record is provisional until `matter_compile` re-checks.
+4. `matter_audit` — report trust issues once, up front. Claims that "need a review before you file" do not stop the work: drafting proceeds on the stored text and names them under REVIEW BEFORE FILING. Say so once.
+5. If an unanswered OA exists, `oa_review(scope="overview")` and summarize: grounds, claims affected, art cited, and the period for reply as the record states it.
+6. Classify difficulty and recommend a path:
    - **Light**: objections/minor 112(b) only → propose examiner's-amendment call or short response.
    - **Standard**: single-ground art rejection with a visible gap → traverse, maybe minor amendment.
    - **Heavy**: multi-ground with §101 or a tight §103 combination → recommend interview before drafting; estimate whether RCE is likely.
-6. End with one recommended next action and the command to run it (e.g., `/respond` or `/interview`).
+7. End with one recommended next action and the command to run it (e.g., `/respond` or `/interview`).
 
 ## Retrieval modes — answering questions about a matter
 
@@ -36,7 +37,7 @@ user asks.
 |------|---------|-----------|---------------|
 | **Quick** | Status, deadlines, claim text, "what grounds", "what's due" | `matter_open` / `claims_get` / grounds view | 1–3 tool calls, no `matter_read` |
 | **Standard** (default) | Analysis questions: "how strong is the 103", "does Li teach X" | Compiled surfaces, then `evidence_read` / targeted `matter_read` of the specific passage | 2–4 targeted reads, not full documents |
-| **Full-record** | Drafting, verification, discrepancies, or the user asking for the source | `matter_read mode=full` on the named documents | Whatever the task needs — no cap |
+| **Full-record** | Drafting, verification, discrepancies, or the user asking for the source | `matter_read` with `part=1` on the named documents, then each further part | Whatever the task needs — no cap |
 
 **Mandatory escalation to the source (never answer from the compiled
 surface alone):**
@@ -51,8 +52,9 @@ surface alone):**
   read disagree. On disagreement, report the discrepancy (and
   `matter_audit`) — never silently prefer your own reading, and never
   silently prefer the compiled value either.
-- Claims flagged for text adjudication: the disputed text, not the
-  compiled projection, is the object of discussion.
+- Claims named for review before filing: when the exact words matter to
+  the question, read `claims_get(scope="adjudication_packet")` and discuss
+  the competing texts, not the compiled projection alone.
 - Anything feeding a document that will be filed (the drafting skill's
   reading ledger governs there, not these modes).
 
@@ -74,8 +76,7 @@ Matter didn't answer it.
   needed, no caveat beyond a plain note that the answer came from the
   source document rather than the compiled surface. A coverage gap is a
   routing instruction, not a hazard.
-- **Integrity flags** (disputed claim text pending adjudication,
-  contradictory status, document/application mismatch, an unresolvable
+- **Integrity flags** (contested claim text, contradictory status, document/application mismatch, an unresolvable
   source): these gate reliance on the affected surface. Surface them
   before answering anything that depends on that surface.
 
@@ -89,8 +90,8 @@ coverage gap as an error in the matter itself.
 
 ## Deadlines
 
-- The response window computes from the OA **mailing date in the wrapper record** (`oa_review` / `matter_open`), never from user memory. State the assumption explicitly (e.g., "3-month shortened statutory period, extendable to 6").
-- Never quote extension fee amounts from memory. If the user needs fees, pull the current rule text via `authority_read` (MPEP 710 and the current USPTO fee schedule) or tell them to verify against the current fee schedule — fee amounts change and a stale number is a docketing error.
+- The period for reply comes from the record, never from user memory: `oa_review` and `oa_response_status` show the period the action states beside its mailing date, and `oa_response_status` prints a date calculated from it, labeled "Calculated from the record — verify against docket" with its assumptions. Repeat that label. A calculated date is never the deadline.
+- Never state fee amounts. PatentReply does not serve the fee schedule; tell the user to verify against the current USPTO fee schedule.
 - This plugin is not a docketing system. Deadlines here are orientation, not calendar authority; say so when a date is close.
 
 ## Docket sweep
@@ -102,4 +103,4 @@ When asked "what changed" across matters: `matter_list`, then `matter_changes` p
 ## Discipline
 
 - If the audit shows the compile is incomplete or claim text is disputed, say so before giving any deadline or posture conclusion.
-- A "no change" report is only as good as the refresh: if a matter wasn't refreshed, say "no change as of last compile (date)", not "no change".
+- A "no change" report is only as good as the last USPTO check: if a matter was not re-checked, say "no change as of the last check (date)", not "no change".

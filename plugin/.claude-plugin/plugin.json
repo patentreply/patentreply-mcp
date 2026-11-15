@@ -1,12 +1,13 @@
 {
   "name": "patentreply",
-  "version": "0.3.5",
-  "description": "AI-assisted patent prosecution: compile USPTO file wrappers into Live Wrappers, analyze office actions, and draft compliant responses with verified citations.",
+  "version": "0.4.0",
+  "description": "Respond to USPTO office actions from the file wrapper: compile the record, review each rejection against the cited evidence and the MPEP, plan and draft the response with attorney approval at every gate.",
   "author": {
-    "name": "PatentReply.ai",
-    "url": "https://patentreply.ai"
+    "name": "Patent Agentic LLC",
+    "url": "https://www.patentreply.ai"
   },
   "homepage": "https://www.patentreply.ai/documentation/connect",
+  "privacyPolicyUrl": "https://www.patentreply.ai/privacy",
   "license": "Proprietary",
   "keywords": [
     "patent",
@@ -15,5 +16,6 @@
     "office-action",
     "mpep",
     "legal"
-  ]
+  ],
+  "repository": "https://github.com/patentreply/patentreply-mcp"
 }

@@ -8,13 +8,24 @@ filing-ready response document on the server. Every quoted claim and cited
 passage carries a `pkb://` verification address into the stored record, so
 nothing is drafted from model memory.
 
+## Install
+
+In Claude Code:
+
+```
+/plugin install patentreply --marketplace patentreply/patentreply-mcp
+```
+
+In Claude chat and Cowork, add PatentReply from the directory. The first tool
+call opens your browser to sign in to your PatentReply account.
+
 ## What this plugin contains
 
 - Skills: `oa-response` (the canonical office-action methodology),
   `matter-triage`, `examiner-interview-prep`, `response-format`, and the thin
   `oa-response-drafting` wrapper.
 - Commands: `/oa`, `/respond`, `/interview`, `/status`.
-- One remote MCP server, declared in `.mcp.json` as `patent-kb`:
+- One remote MCP server, declared in `.mcp.json` as `patentreply`:
   `https://mcp.patentreply.ai/mcp/v2` over Streamable HTTP.
 
 ## What it runs, sends, and fetches

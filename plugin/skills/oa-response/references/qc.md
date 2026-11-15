@@ -45,9 +45,33 @@ negative / exhaustive assertion  ("does not disclose", "teaches only", "neither�
 
 A search miss is never proof of absence. A negative assertion with
 `source_verification.complete == false` is rendered "UNVERIFIED — full read
-of <reference> required" with the `matter_read mode=full` calls the server
-supplies. Complete the read, then `oa_response_qc action=get` refreshes the
+of <reference> required" with the `matter_read part=…` (full read) calls the server
+supplies. Complete the read, then `oa_response_qc_get` refreshes the
 verification without a new report.
+
+## Quotations the record does not hold
+
+The server searches a quotation only in the source its sentence is about:
+a cited reference's copy, the specification, or the matter's office
+actions. `quote_not_found` (critical) means that search ran and missed.
+`quote_not_held` (rendered NOT HELD, under FOR HOST REVIEW) means no held
+source carries the sentence's subject — the words may be a USPTO
+memorandum's, the MPEP's, a statute's, a rule's or a court's, or the
+Examiner's from a paper the matter does not hold. The server never looked,
+so it is not a "not found", and it is yours to verify before filing:
+
+- MPEP, USPTO memoranda and guidance, statutes, rules, cases: resolve and
+  read the cited authority through `authority_read` (`scope=resolve`, then
+  the text — the mpep.io bridge) where this connection serves it, else
+  through an mpep.io server connected directly. Never verify legal authority from
+  memory or from a web search.
+- The Examiner's words: read the action with `matter_read`.
+
+Confirm the flag with the anchor you verified against, or clear it as
+verified, naming the authority id or the action. A quotation you cannot
+source stays flagged. This is the one QC check that may leave the record;
+it reaches only legal authority, never prior art (the record-only rule
+stands).
 
 ## Host review of heuristic flags
 
@@ -86,7 +110,7 @@ NEEDS_QUALIFICATION; editorial review has run. Otherwise NOT READY TO FILE
 or REVIEW REQUIRED with the counts.
 
 The report states the matter state it was measured against
-(`basis.measured_at`). If `action=get` reports staleness, say the record
+(`basis.measured_at`). If `oa_response_qc_get` reports staleness, say the record
 moved and offer to re-run; never present a stale report as current.
 
 ## After the report
@@ -102,3 +126,5 @@ only if the attorney asks or accepts — [red-team.md](red-team.md).
 - Label a negative assertion SUPPORTED from reliance passages and neighbors
   alone.
 - Quote current law from memory; use `authority_*`.
+- Call a NOT HELD quotation wrong, or clear it, without reading its source
+  through `authority_*` (or `matter_read` for the action).

@@ -5,4 +5,4 @@ argument-hint: [application number, or omit to use the open matter]
 
 Application: $ARGUMENTS (if empty, use the matter already open in this conversation; if none, ask).
 
-Use the examiner-interview-prep skill. Confirm the interview objective with me first, then produce a markdown working-draft agenda and the internal prep memo with fallback positions and concession limits. Do not host-roll a Word file.
+Use the examiner-interview-prep skill. Confirm the interview objective with me first, then produce the agenda and the internal prep memo with fallback positions and concession limits. When a frozen plan revision exists, the agenda comes from `oa_response_plan_get` with `scope="interview_agenda"`; otherwise it is a markdown working draft. Do not host-roll a Word file.

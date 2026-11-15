@@ -8,8 +8,16 @@ not on explaining the methodology.
 **How assembly works**
 
 1. Confirmed plan revision (immutable) + attorney approval node.
-2. Verified §1.121 listing (`oa_amendment_listing`) and finalized Remarks
-   traversal set (`oa_traversal_set`).
+2. Finalized Remarks traversal set (`oa_traversal_set`). The verified §1.121
+   listing is generated and persisted by `oa_response_document` itself from
+   the approved proposals (`oa_amendment_listing` only previews it). An arguments-only reply (no amendment
+   proposal on the approved revision: a response that only traverses, a 1.116
+   arguments-only reply, a Pre-Appeal Brief Request for Review) needs no
+   listing — the document binds the approval and the finalized traversal set
+   alone and renders Remarks only (`RESPONSE UNDER 37 C.F.R. § 1.111/1.116`),
+   or a Pre-Appeal Brief Request for Review with `vehicle=pre_appeal_request`
+   (arguments only, filed with the notice of appeal, five pages at most —
+   MPEP 1204.02).
 3. Caption/signature metadata from the attorney (name + registration
    number); docket number / deposit account / extension only if applicable.
 4. Call `oa_response_document` — it combines those approved artifacts into

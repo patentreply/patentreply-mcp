@@ -5,6 +5,28 @@ of every load-bearing proposition.
 
 Not mandatory: ingesting the entire specification or every cited reference body.
 
+## Threshold: reference qualification and the framework
+
+Before any §102/§103 teaching analysis, `oa_review(scope="issue")` on the
+ground states the application's effective filing date as the continuity
+record supports it (own filing date or the earliest qualifying parent —
+continuation, division, CIP, national stage; a provisional is named, never
+used), the framework that date suggests (pre-AIA vs AIA; a transition case
+or a CIP needs the attorney's confirmation per claim), the examiner's own
+framing, and each relied-upon reference to confirm. Confirm the reference's
+date from its front page (`evidence_read`) against that date and the
+applicable exception; obtain the governing rules through `authority_read`,
+never from memory. A reference that does not qualify, or a framework the
+examiner misapplied, is a threshold traversal that precedes the teaching
+analysis. The server asserts no reference date — the determination is the
+attorney's.
+
+A §112(f) interpretation the action invokes is a distinct issue beside any
+rejection: locate the corresponding structure (an algorithm for a
+computer-implemented function); a paired §112(b) rejection for lack of
+structure has its own disposition; accept, rebut, or amend to recite
+structure — each has a scope consequence.
+
 ## Sequence
 
 1. `oa_review(scope="overview")` — every live objection and rejection as a
@@ -25,7 +47,8 @@ Not mandatory: ingesting the entire specification or every cited reference body.
    stored text and names the claim under REVIEW BEFORE FILING. Open the
    adjudication packet only when the strategy turns on the exact words.
 4. Verify examiner characterizations against the cited source using
-   `evidence_read` / `evidence_resolve` (`pkb://`). Use the verified text in
+   `evidence_read` (`scope=resolve` for a cite as written, then the `pkb://`
+   text). Use the verified text in
    the analysis.
 
    These are evidence-gathering steps, not presentation requirements. The
@@ -36,7 +59,7 @@ Not mandatory: ingesting the entire specification or every cited reference body.
    In particular, do not display the full pending claim set merely because
    claim language needed verifying.
 
-5. Read the **office action** in full (`matter_read what=paper mode=full`) so
+5. Read the **office action** in full (`matter_read scope=paper part=1`) so
    claim-interpretation sections and hidden objections are not missed.
 6. Read a specification or reference in full **only when**:
    - a load-bearing proposition depends on uncited context; or
