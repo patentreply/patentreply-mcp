@@ -1,6 +1,6 @@
 ---
-description: Draft the office action response for a matter
-argument-hint: [application number, or omit to use the matter open in this conversation]
+description: "Draft the office action response for a matter"
+argument-hint: "[application number, or omit to use the matter open in this conversation]"
 ---
 
 Application: $ARGUMENTS (if empty, use the matter already open in this conversation; if none, ask).

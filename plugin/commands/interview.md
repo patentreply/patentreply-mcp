@@ -1,6 +1,6 @@
 ---
-description: Prepare an examiner interview agenda and prep memo
-argument-hint: [application number, or omit to use the open matter]
+description: "Prepare an examiner interview agenda and prep memo"
+argument-hint: "[application number, or omit to use the open matter]"
 ---
 
 Application: $ARGUMENTS (if empty, use the matter already open in this conversation; if none, ask).

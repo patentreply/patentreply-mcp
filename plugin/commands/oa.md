@@ -1,6 +1,6 @@
 ---
-description: Compile a matter and analyze its latest office action
-argument-hint: <application number, e.g. 18/142,708>
+description: "Compile a matter and analyze its latest office action"
+argument-hint: "<application number, e.g. 18/142,708>"
 ---
 
 Application: $ARGUMENTS

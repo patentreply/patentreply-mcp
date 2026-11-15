@@ -1,6 +1,6 @@
 ---
-description: Docket sweep - what changed across compiled matters
-argument-hint: [since date, e.g. 2026-07-01; defaults to 14 days ago]
+description: "Docket sweep - what changed across compiled matters"
+argument-hint: "[since date, e.g. 2026-07-01; defaults to 14 days ago]"
 ---
 
 Since: $ARGUMENTS (default: 14 days ago)
