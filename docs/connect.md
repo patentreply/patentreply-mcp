@@ -32,19 +32,20 @@ The current OpenAI setup flow is:
 4. Complete the PatentReply sign-in, install the resulting plugin, and select
    it in the conversation.
 
-The existing PatentReply ChatGPT configuration uses this compatibility alias
-of the hosted server:
+Use the same server URL as every other client:
 
 ```text
-https://mcp.patentreply.ai/mcp/v2-2026-10
+https://mcp.patentreply.ai/mcp/v2
 ```
 
-The canonical endpoint remains `/mcp/v2`. The dated alias supports existing
-ChatGPT configurations and is not a separate service or pricing plan.
+ChatGPT keeps the tool list it read when the connection was created. After a
+PatentReply release, open the plugin or app details in ChatGPT and choose
+**Refresh tools** to pick up the current list; there is no need to create a
+new connection.
 
-For an existing connection with an outdated tool catalog, first use the
-client's refresh option in the plugin or app details. Keep the connection's
-configured URL unless the current PatentReply guide directs a change.
+A connection created earlier on a dated address (`/mcp/v2-2026-10` or
+`/mcp/v2-2026-11`) keeps working and does not need to be changed. Those
+addresses are the same hosted server, not a separate service or pricing plan.
 
 Menu names and access can differ by workspace. See
 [OpenAI's custom MCP server instructions](https://developers.openai.com/api/docs/guides/custom-mcp-server)

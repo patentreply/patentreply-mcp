@@ -60,7 +60,7 @@ Feature access and usage allowances depend on your plan.
 | Client | Get started |
 | --- | --- |
 | Claude web, desktop, or mobile | Add a custom connector using the server URL, then approve the sign-in. [Claude guide](https://www.patentreply.ai/documentation/connect/claude). |
-| ChatGPT | Add PatentReply as a custom MCP plugin with OAuth. [ChatGPT setup and compatibility URL](docs/connect.md#chatgpt). |
+| ChatGPT | Add PatentReply as a custom MCP plugin with OAuth. [ChatGPT setup](docs/connect.md#chatgpt). |
 | Claude Code | Install the plugin below, or use the [MCP-only connection](docs/connect.md#claude-code-mcp-only). |
 | Cursor | Add [`mcp/cursor.mcp.json`](mcp/cursor.mcp.json) to your MCP configuration. [Cursor guide](docs/connect.md#cursor). |
 | Other clients | Use a client that supports Streamable HTTP and PatentReply's OAuth flow. [Connection details](docs/connect.md#other-mcp-clients). |
