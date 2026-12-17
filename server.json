@@ -3,7 +3,7 @@
   "name": "ai.patentreply/patentreply",
   "title": "PatentReply",
   "description": "The USPTO prosecution record for your AI. Connect once and work any U.S. patent application.",
-  "version": "1.36.2",
+  "version": "1.36.3",
   "websiteUrl": "https://www.patentreply.ai",
   "repository": {
     "url": "https://github.com/patentreply/patentreply-mcp",

@@ -13,7 +13,7 @@ For each live issue, record a disposition (`traverse`, `amend`,
 `concede_cancel`, `concede_rewrite`, `request_interview`,
 `preserve_for_appeal`, `other`). Silence is not a strategy.
 
-For each proposed amendment record purpose, spec support (`pkb://`), base
+For each proposed amendment record purpose, spec support (`pkb`), base
 claim version, scope cost, and estoppel implications. Ask whether a
 less-narrow amendment exists.
 

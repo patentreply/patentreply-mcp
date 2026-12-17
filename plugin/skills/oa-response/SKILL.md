@@ -78,7 +78,7 @@ Requested methodology phase and live workflow phase are independent.
 ## Precedence (mandatory)
 
 1. Server-enforced state, validation, authorization, approval.
-2. Authoritative record + verified legal authority (`pkb://`, `authority_*`).
+2. Authoritative record + verified legal authority (`pkb`, `authority_*`).
 3. This skill.
 4. Tenant/firm practice preferences.
 5. Exemplars / style.

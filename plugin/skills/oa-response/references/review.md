@@ -47,7 +47,7 @@ structure — each has a scope consequence.
    stored text and names the claim under REVIEW BEFORE FILING. Open the
    adjudication packet only when the strategy turns on the exact words.
 4. Verify examiner characterizations against the cited source using
-   `evidence_read` (`scope=resolve` for a cite as written, then the `pkb://`
+   `evidence_read` (`scope=resolve` for a cite as written, then the `pkb`
    text). Use the verified text in
    the analysis.
 

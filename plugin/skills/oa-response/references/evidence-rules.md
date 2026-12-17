@@ -5,7 +5,7 @@
 Use `evidence_read` (`scope=passage` for the stored text, `scope=resolve` for a cite as written; `uris[]` / `citations[]` read up to 25 in one call, one row each), `evidence_search` (`scopes[]` searches several slices at once), `matter_read`.
 
 - Canonicalize loose citations before arguing them.
-- Prefer exact source text for load-bearing arguments; keep `pkb://` anchors
+- Prefer exact source text for load-bearing arguments; keep `pkb` anchors
   in internal drafts (strip them from filing documents).
 - Distinguish examiner characterization from what the source actually says.
 - Distinguish search inference from verified absence.

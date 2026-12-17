@@ -9,7 +9,7 @@ Fast orientation on a matter or docket so the attorney can decide effort level b
 
 Methodology authority: `prosecution_playbook(application_number=..., phase="orient")` — its sequence/rules/known-issues are matter-tailored and server-derived; consult it before improvising. Follow each tool result's `next` block.
 
-Tool availability note: in Claude Code the PatentReply tools may be deferred. Load a tool with ToolSearch using its exact name (`select:` form) or simply attempt the call — NEVER conclude a tool is unavailable from a keyword-search miss. The server tailors the tool list to the account's tier; `matter_compile` and the workflow tools are available on every tier (usage quotas, not tool absence, are the plan limits). `system_help(topic="host_catalog")` explains a tool list shorter than the server serves.
+Tool availability note: in Claude Code the PatentReply tools may be deferred. Look a tool up by its exact name, or simply attempt the call — NEVER conclude a tool is unavailable from a keyword-search miss. The server tailors the tool list to the account's tier; `matter_compile` and the workflow tools are available on every tier (usage quotas, not tool absence, are the plan limits). `system_help(topic="host_catalog")` explains a tool list shorter than the server serves.
 
 ## Single matter
 

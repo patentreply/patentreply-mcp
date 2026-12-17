@@ -70,7 +70,7 @@ registration number from the firm profile; ask the user once if unknown). It
 renders this skill's entire skeleton server-side — caption, 1.111/1.116 title,
 the verified 1.121 listing with real underline/strike formatting, the Remarks
 from the finalized traversal set (`oa_traversal_set`), conclusion, signature —
-validates its own formatting, and returns a download link. A plan that amends
+validates its own formatting, and returns a link to the file. A plan that amends
 nothing yields a Remarks-only response; an election yields the Response to
 Restriction Requirement. It works in every Claude environment
 including claude.ai web, with no local document tooling involved. The server
@@ -94,7 +94,7 @@ is not verified.` Say the same thing to the user in your reply.
 - 1.5 or double spacing in Remarks; single spacing within a claim, with element breaks per "Claim formatting"; one blank line between claims.
 - Claim amendment markup is sacrosanct: underline additions, strike-through deletions, correct status identifiers. Never regenerate this by hand — `oa_amendment_listing` previews the listing and `oa_response_document` generates the one that is filed; when a warning says the base claim moved, run `matter_compile`, then freeze and submit the plan again.
 - Page numbers bottom center; caption page unnumbered per firm profile preference.
-- Strip all internal pkb:// verification URIs from the client/filing document. Preserve them in a separate attorney-review memo if the user wants one.
+- Strip all internal pkb verification addresses from the client/filing document. Preserve them in a separate attorney-review memo if the user wants one.
 - The Remarks in the document are the ones stored with `oa_traversal_set` over the approved plan — the server never invents argument prose. Report the link, the claims amended and the warnings; never paste the document or the listing into chat.
 
 ## Voice

@@ -121,7 +121,7 @@ rt-<n>  <VULNERABILITY> · <record_supported | plausible_inference> · confidenc
   How an examiner could respond (simulated)
   Record answer               readily locatable evidence that answers it, if any
   How to harden               what to add or change; never a rewrite
-  Evidence                    OA mapping rows, pkb:// passages, claim versions, authority ids
+  Evidence                    OA mapping rows, pkb passages, claim versions, authority ids
 ```
 
 - **Vulnerability.** `high` means a well-supported counter on a load-bearing
